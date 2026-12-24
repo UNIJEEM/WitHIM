@@ -124,6 +124,79 @@ html.day #tabs button[aria-pressed=true]{background:#8a5a00;color:#fff;border-co
 #gear,html.day #gear{margin-left:-.4rem}
 #tabs{justify-content:center;gap:.5rem}
 #tabs button,html.day #tabs button{flex:none;font-size:.85rem;padding:.3rem .9rem;border-width:1px}
+#ci{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;padding:.6rem .25rem;margin-bottom:.5rem;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#ci .who{display:flex;gap:1.25rem;flex:1;min-width:0}
+#ci span{display:block;font-size:.75rem;opacity:.75;overflow-wrap:anywhere}
+#ci b{display:block;font-size:1rem;font-weight:800}
+#ci button,html.day #ci button{font-size:.85rem;padding:.3rem .9rem;background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+#ci button:disabled{border-color:transparent;cursor:default;padding-right:0}
+body{padding-bottom:6.5rem}
+html:root #tabs{position:fixed;z-index:20;left:50%;transform:translateX(-50%);bottom:calc(.75rem + env(safe-area-inset-bottom,0px));width:min(22rem,calc(100% - 1.5rem));display:flex;justify-content:space-between;align-items:center;margin:0;padding:.45rem;border-radius:3rem;background:#2a2238f2;box-shadow:0 8px 24px #0007}
+html:root #tabs button{flex:none;width:3.2rem;height:3.2rem;padding:0;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:#fff;box-shadow:none}
+html:root #tabs button[aria-pressed=true]{background:#f4f1fa;color:#2a2238}
+html:root #tabs #cross{background:#c6952f;color:#fff}
+html:root #tabs #cross.done{box-shadow:0 0 1rem .2rem #ffd36e}
+#ci button{display:none}
+#feed figure{margin:0 0 1rem;background:var(--card);border-radius:1.25rem;overflow:hidden}
+#feed img{display:block;width:100%}
+#feed figcaption{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.6rem .9rem;font-size:.85rem}
+#feed figcaption button{font-size:.75rem;padding:.2rem .7rem}
+label[for=pfile]{justify-content:center}
+#week{--fill:#fff}
+html.day #week{--fill:#c98a00}
+html:root #tabs{background:linear-gradient(#ffffff40,#ffffff14),#2a2238d9;border:2px solid #ffffff66;box-shadow:inset 0 3px 6px #ffffff55,inset 0 -4px 8px #0005,0 10px 24px #0007;backdrop-filter:blur(10px)}
+html:root #tabs button{background:radial-gradient(circle at 32% 25%,#ffffff99 0 8%,#ffffff33 22%,#ffffff0d 60%,#ffffff33);box-shadow:inset 0 -3px 6px #0004,inset 0 2px 4px #ffffff66,0 4px 8px #0005;transition:transform .15s}
+html:root #tabs button:active{transform:scale(.88)}
+html:root #tabs button[aria-pressed=true]{background:radial-gradient(circle at 32% 25%,#fff 0 25%,#ddd4f5);color:#2a2238;transform:translateY(-.35rem) scale(1.08)}
+html:root #tabs #cross{width:3.6rem;height:3.6rem;background:radial-gradient(circle at 32% 25%,#fff3c4 0 8%,#e8b64a 40%,#a87516)}
+@media (prefers-reduced-motion:reduce){html:root #tabs button{transition:none}}
+html:root #tabs{background:linear-gradient(#ffffff33,#ffffff0d),rgba(98,70,136,.88);color:#fff}
+html:root #tabs button[aria-pressed=true]{background:radial-gradient(circle at 32% 25%,#fff 0 8%,#a374ff 35%,#7133ff);color:#fff}
+html:root #tabs #cross{background:radial-gradient(circle at 32% 25%,#fff 0 6%,#c9a8ff 30%,#8a55ff)}
+html.day:root #tabs{background:linear-gradient(#ffffff80,#ffffff33),rgba(240,218,160,.92);border-color:#fff7}
+html.day:root #tabs button{color:#3d2a05}
+html.day:root #tabs button[aria-pressed=true]{background:radial-gradient(circle at 32% 25%,#fff3c4 0 8%,#b98712 40%,#8a5a00);color:#fff}
+html.day:root #tabs #cross{background:radial-gradient(circle at 32% 25%,#fff 0 6%,#f0c35c 35%,#c6952f);color:#fff}
+html:root:root #tabs #cross,html:root:root #tabs #cross.done{background:radial-gradient(circle at 32% 25%,#fff 0 6%,#c9a8ff 30%,#8a55ff);box-shadow:inset 0 -3px 6px #0004,0 0 1.1rem .25rem #b58cff}
+html.day:root:root #tabs #cross,html.day:root:root #tabs #cross.done{background:radial-gradient(circle at 32% 25%,#fff 0 6%,#f0c35c 35%,#c6952f);box-shadow:inset 0 -3px 6px #0003,0 0 1.1rem .2rem #ffd36e}
+#ci{border:0;padding:.75rem 0;margin:0}
+#ci .who{display:grid;grid-template-columns:1fr 1fr;gap:0;text-align:center}
+#ci .who div{display:flex;align-items:center;justify-content:center;gap:.6rem;border:0;padding:0;min-width:0}
+#ci .who p{margin:0;min-width:0}
+#ci img{width:3rem;height:3rem;flex:none;border-radius:50%;object-fit:cover;border:2px solid var(--line)}
+#av{text-align:center}
+#avprev{width:6.5rem;height:6.5rem;border-radius:50%;object-fit:cover;border:3px solid var(--line)}
+label[for=avfile]{justify-content:center}
+#ci .who{grid-template-columns:1fr auto 1fr;align-items:center;gap:.25rem}
+#ci .who div{gap:.4rem}
+#ci img{width:2.6rem;height:2.6rem}
+#ci button#mid,html.day #ci button#mid{display:grid;place-items:center;width:3rem;height:3rem;padding:0;border-radius:50%;background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:none;opacity:.7}
+#ci button#mid.glow{opacity:1;color:#fff;border-color:#fff;background:#8a55ff;box-shadow:0 0 1.2rem .35rem #b58cff}
+html.day #ci button#mid.glow{opacity:1;color:#fff;background:#c6952f;border-color:#fff3c4;box-shadow:0 0 1.2rem .35rem #ffd36e}
+html:root:root #tabs #cross{display:none}
+html:root:root #tabs{background:#624688;backdrop-filter:none;justify-content:space-around}
+html.day:root:root #tabs{background:#f0daa0}
+#ci button#mid,html.day #ci button#mid,#ci button#mid.glow,html.day #ci button#mid.glow{background:transparent;border:0;box-shadow:none;color:var(--ink)}
+#ci button#mid.glow{filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 14px #b58cff)}
+html.day #ci button#mid.glow{color:#8a5a00;filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 14px #ffb300)}
+#streak{flex:1 0 100%;margin:0;text-align:center;font-weight:800;font-size:.95rem}
+#ci .who figure.ring{position:relative;margin:0;flex:none;width:3.5rem;height:3.5rem}
+#ci .who figure.ring img{position:absolute;inset:.4rem;width:2.7rem;height:2.7rem;border:0}
+#ci .ring svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke-width:3.2;stroke-linecap:round;pointer-events:none}
+#ci .ring path{stroke:var(--line);opacity:.6}
+#ci .ring path.miss{stroke:#ff6b7d;opacity:.8}
+#ci .ring path.on{stroke:#fff;opacity:1;filter:drop-shadow(0 0 3px #c9a8ff) drop-shadow(0 0 5px #b58cff)}
+html.day #ci .ring path.on{stroke:#d99400;filter:drop-shadow(0 0 3px #ffd36e) drop-shadow(0 0 5px #ffb300)}
+html.day #ci .ring path.miss{stroke:#c0392b}
+#streak{display:none}
+#week i[class^=lv]{border-color:var(--fill)}
+#week i.lv1{background:color-mix(in srgb,var(--fill) 25%,transparent);box-shadow:0 0 .3rem var(--fill)}
+#week i.lv2{background:color-mix(in srgb,var(--fill) 50%,transparent);box-shadow:0 0 .6rem var(--fill)}
+#week i.lv3{background:color-mix(in srgb,var(--fill) 75%,transparent);box-shadow:0 0 1rem .1rem var(--fill)}
+#week i.lv4{background:var(--fill);box-shadow:0 0 1.3rem .35rem var(--fill)}
+#rem{text-align:center}
+#rtime{font:inherit;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:2rem;padding:.6rem 1rem;margin-bottom:.6rem}
+#rem a{display:block;margin:.4rem 0;padding:.7rem;border:2px solid var(--line);border-radius:2rem;background:var(--card);color:var(--ink);text-decoration:none;font-weight:800}
 </style>
 </head>
 <body>
@@ -135,7 +208,7 @@ html.day #tabs button[aria-pressed=true]{background:#8a5a00;color:#fff;border-co
 <div id="ref"></div>
 </header>
 
-<h2>Today</h2>
+<h2>Spiritual Routine</h2>
 <div id="habits"></div>
 <h2>Your week</h2>
 <div id="week"></div>
@@ -146,7 +219,7 @@ html.day #tabs button[aria-pressed=true]{background:#8a5a00;color:#fff;border-co
 <div class="row"><input type="text" id="pray" aria-label="Prayer request" placeholder="What would you like to pray for?"><button id="add">Add</button></div>
 <ul id="list"></ul>
 
-<h2>Reflection</h2>
+<h2>Journal</h2>
 <input type="text" id="vref" aria-label="Bible verse for your reflection" placeholder="Your verse (e.g. John 3:16)" style="margin-bottom:.6rem">
 <input type="text" id="main" aria-label="Main point of your reflection" placeholder="Main point" style="margin-bottom:.6rem">
 <textarea id="note" rows="4" aria-label="Today’s reflection" placeholder="What did today’s verse say to you?"></textarea>
@@ -157,7 +230,7 @@ html.day #tabs button[aria-pressed=true]{background:#8a5a00;color:#fff;border-co
 <div id="shbox" hidden>
 <input type="text" id="name" aria-label="Your name" placeholder="Your name">
 <label class="h"><input type="checkbox" id="shH">Share my devotion checklist</label>
-<label class="h"><input type="checkbox" id="shN">Share today’s reflection</label>
+<label class="h"><input type="checkbox" id="shN">Share my journal</label>
 <div id="partner"></div>
 </div>
 <p style="font-size:.75rem;opacity:.7">Scripture taken from the New King James Version®. Copyright © 1982 by Thomas Nelson. Used by permission. All rights reserved.</p>
@@ -194,7 +267,7 @@ const now=new Date(),today=key(now);
 const v=V[Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/864e5)%V.length];
 $("verse").textContent="“"+v[0]+"”";$("ref").textContent=v[1]+" (NKJV)";
 function hist(){const t=$("hist");t.textContent="";const row=(a,tag)=>{const r=t.insertRow();a.forEach(x=>{const c=document.createElement(tag||"td");c.textContent=x;c.style.cssText="border-bottom:1px solid var(--line);padding:.4rem;text-align:left;vertical-align:top";r.append(c)});return r};row(["Date","Done","Total","Verse","Main point"],"th");const when=k=>new Date(k.replace(/-/g,"/"));[...new Set([today,...Object.keys(S.days),...Object.keys(S.notes),...Object.keys(S.refs),...Object.keys(S.mains)])].sort((a,b)=>when(b)-when(a)).forEach(k=>{const d=S.days[k]||[];const r=row([when(k).toLocaleDateString("en",{month:"short",day:"numeric"}),"",H.filter(h=>d.includes(h)).length+"/"+H.length,S.refs[k]||"",S.mains[k]||""]);r.cells[1].style.whiteSpace="nowrap";H.forEach((h,i)=>r.cells[1].append(dot(i,d.includes(h))))})}
-function week(){hist();$("week").innerHTML="";for(let n=0;n<7;n++){const d=new Date(now);d.setDate(d.getDate()-d.getDay()+n);const el=document.createElement("div"),dot=document.createElement("i");if((S.days[key(d)]||[]).length)dot.className="on";el.append(dot,d.toLocaleDateString("en",{weekday:"short"}));$("week").append(el)}}
+function week(){hist();$("week").innerHTML="";for(let n=0;n<7;n++){const d=new Date(now);d.setDate(d.getDate()-d.getDay()+n);const el=document.createElement("div"),dot=document.createElement("i");const c=H.filter(h=>(S.days[key(d)]||[]).includes(h)).length;if(c)dot.className="lv"+c;dot.title=c+" of "+H.length;el.append(dot,d.toLocaleDateString("en",{weekday:"short"}));$("week").append(el)}}
 H.forEach(h=>{const l=document.createElement("label");l.className="h";const c=document.createElement("input");c.type="checkbox";c.checked=(S.days[today]||[]).includes(h);c.onchange=()=>{const s=new Set(S.days[today]||[]);c.checked?s.add(h):s.delete(h);S.days[today]=[...s];save();week()};l.append(c,E[h]);$("habits").append(l)});
 function list(){$("list").innerHTML="";S.prayers.forEach((p,i)=>{const li=document.createElement("li"),t=document.createElement("span"),b=document.createElement("div");t.textContent=p.t;if(p.a)li.className="done";const a=document.createElement("button"),x=document.createElement("button");a.textContent=p.a?"Undo":"Answered";x.textContent="Delete";a.onclick=()=>{p.a=!p.a;save();list()};x.onclick=()=>{S.prayers.splice(i,1);save();list()};b.append(a,x);li.append(t,b);$("list").append(li)})}
 function add(){const t=$("pray").value.trim();if(!t)return;S.prayers.push({t});$("pray").value="";save();list()}
@@ -205,9 +278,9 @@ S.refs=S.refs||{};$("vref").value=S.refs[today]||"";$("vref").oninput=e=>{S.refs
 week();list();
 
 let ref=null,timer,q=Promise.resolve();
-function push(){if(!ref)return;clearTimeout(timer);timer=setTimeout(()=>{const on=S.shH||S.shN,d={name:S.name||"Partner",date:today};
+function push(){if(!ref)return;clearTimeout(timer);timer=setTimeout(()=>{const ck=key(new Date()),ct=(S.checks||{})[ck],ks=Object.keys(S.checks||{}),on=S.shH||S.shN||!!ct||!!S.avatar||ks.length>0,d={name:S.name||"Partner",date:today};if(ct)d.check={k:ck,t:ct};if(S.avatar)d.pic=S.avatar;d.ci=ks.sort((a,b)=>new Date(b.replace(/-/g,"/"))-new Date(a.replace(/-/g,"/"))).slice(0,400);
 if(S.shH){d.days={};for(let n=0;n<7;n++){const x=new Date(now);x.setDate(x.getDate()-n);d.days[key(x)]=S.days[key(x)]||[]}}
-if(S.shN){d.note=S.notes[today]||"";d.verse=S.refs[today]||"";d.main=S.mains[today]||""}
+if(S.shN){d.note=S.notes[today]||"";d.verse=S.refs[today]||"";d.main=S.mains[today]||"";d.journal={};for(let n=0;n<7;n++){const x=new Date(now);x.setDate(x.getDate()-n);const k=key(x);d.journal[k]={v:(S.refs||{})[k]||"",m:(S.mains||{})[k]||""}}}
 q=q.then(()=>on?ref.set(d):ref.delete()).then(()=>{$("shinfo").textContent=on?"Shared with your partner.":"You’re not sharing anything right now."}).catch(()=>{$("shinfo").textContent="Sharing wasn’t saved. Try again, or check that your email is in the database rules."})},800)}
 function show(docs,me){const box=$("partner");box.textContent="";const others=docs.filter(x=>x.id!==me);
 if(!others.length){box.textContent="Your partner hasn’t shared anything yet.";return}
@@ -242,14 +315,52 @@ function redraw(){$("habits").querySelectorAll("input").forEach((c,i)=>c.checked
 (async()=>{try{const db=window.claude&&await claude.use("db"),user=db&&await claude.use("user"),me=user&&await user.id();if(!me)return say("Saved on this device only. Sign in to sync.");mine=db.doc("data/users/"+me+"/state");say("Syncing…");mine.onSnapshot(s=>{if(s.metadata&&s.metadata.fromCache)return;const r=s.exists?JSON.parse(JSON.stringify(s.data())):null;let send=false,take=false;if(!ready){if(S.synced&&S.synced!==me)S={days:{},prayers:[],notes:{},refs:{}};if(!S.synced){if(r)S=merge(r,S);S.at=Date.now();take=send=true}else if(r&&(r.at||0)>(S.at||0)){S=r;take=true}else if(!r||(S.at||0)>(r.at||0))send=true;S.synced=me;ready=true}else if(r&&(r.at||0)>(S.at||0)){S=r;take=true}S.refs=S.refs||{};S.mains=S.mains||{};localSave();if(take)redraw();if(send){upload();push()}else say("Synced with your account.")},()=>say("Couldn’t sync. Your entries are saved on this device; refresh to try again."))}catch(e){say("Couldn’t sync. Your entries are saved on this device.")}})();
 </script>
 <script>
-(()=>{const info=$("shinfo"),head=info.previousElementSibling,top=document.querySelector("main>header"),note=document.querySelector("main>p:last-of-type");const mine=document.createElement("div"),theirs=document.createElement("div"),bar=document.createElement("div"),both=document.createElement("div");both.id="both";bar.id="tabs";theirs.append(head,info,$("shbox"));while(top.nextSibling&&top.nextSibling!==note)mine.append(top.nextSibling);top.after(bar,mine,theirs,both);const tabs=[["My devotion",mine],["Partner",theirs],["Our tracker",both]].map(([t,el])=>{const b=document.createElement("button");b.type="button";b.textContent=t;b.onclick=()=>pick(b);bar.append(b);return[b,el]});function pick(x){tabs.forEach(([b,el])=>{el.hidden=b!==x;b.setAttribute("aria-pressed",b===x)})}pick(tabs[0][0]);const g=tabs[1][0];g.id="gear";g.title="Partner settings";g.setAttribute("aria-label",g.title);g.innerHTML='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.9 4.3L10.4 1.6L13.6 1.6L14.1 4.3L16.0 5.1L18.2 3.5L20.5 5.8L18.9 8.0L19.7 9.9L22.4 10.4L22.4 13.6L19.7 14.1L18.9 16.0L20.5 18.2L18.2 20.5L16.0 18.9L14.1 19.7L13.6 22.4L10.4 22.4L9.9 19.7L8.0 18.9L5.8 20.5L3.5 18.2L5.1 16.0L4.3 14.1L1.6 13.6L1.6 10.4L4.3 9.9L5.1 8.0L3.5 5.8L5.8 3.5L8.0 5.1Z"/><circle cx="12" cy="12" r="4.8"/></svg>';$("peek").after(g);g.onclick=()=>pick(g.getAttribute("aria-pressed")==="true"?tabs[0][0]:g)})();
+(()=>{const info=$("shinfo"),head=info.previousElementSibling,top=document.querySelector("main>header"),note=document.querySelector("main>p:last-of-type");
+const el=()=>document.createElement("div"),mine=el(),theirs=el(),both=el(),pics=el(),bar=document.createElement("nav");bar.id="tabs";both.id="both";
+theirs.append(head,info,$("shbox"));while(top.nextSibling&&top.nextSibling!==note)mine.append(top.nextSibling);top.after(bar,mine,theirs,both,pics);
+pics.innerHTML='<h2>Our devotion photos</h2><label class="h" for="pfile">📷 Add a selfie or journal photo</label><input type="file" id="pfile" accept="image/*" hidden><p id="pmsg" role="status">Photos you add are seen by you and your partner.</p><div id="feed"></div>';
+const I={home:'<path d="M3 11 12 3l9 8h-3v9h-4v-6h-4v6H6v-9z"/>',pic:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="9" cy="9" r="1.6"/><path d="M3 17c4-5 6-1 9-2s5-6 9-4"/>',cross:'<path d="M12 6v13M8.5 10h7M3 12h2M19 12h2M5 5l1.5 1.5M19 5l-1.5 1.5M5 19l1.5-1.5M19 19l-1.500-1.5M12 1.500v2"/>',hands:'<path d="M12 21 4 13C0 9 3 3 7.500 4c2 .3 3.500 1.500 4.500 3 1-1.500 2.500-2.700 4.500-3C21 3 24 9 20 13zM12 7 8 11c1 2 3 1.500 5-.500l5 5M10 16l2-2M12.500 18.500l2-2"/>',me:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="9.500" r="3.500"/><path d="M5.500 19c1-5 12-5 13 0"/>'};
+const all=[mine,pics,both,theirs],btns=[];
+function pick(i){all.forEach((x,j)=>x.hidden=i!==j);$("verse").style.display=$("ref").style.display=i===0?"":"none";btns.forEach(([b,j])=>b.setAttribute("aria-pressed",i===j));scrollTo(0,0)}
+[["home","Home",0],["hands","Our tracker",2],["cross","Check in",-1],["pic","Photos",1],["me","Profile",3]].forEach(([ic,t,i])=>{const b=document.createElement("button");b.type="button";b.title=t;b.setAttribute("aria-label",t);b.innerHTML='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+I[ic]+'</svg>';bar.append(b);
+if(i<0){b.id="cross";b.onclick=()=>{pick(0);document.querySelector("#ci button:not(#mid)").click()}}else{btns.push([b,i]);b.onclick=()=>pick(i)}});pick(0)})();
+(()=>{let col=null,me="local",demo=[];const feed=$("feed"),say=t=>$("pmsg").textContent=t;
+function draw(list){feed.textContent="";list.forEach(d=>{const f=document.createElement("figure"),im=document.createElement("img"),c=document.createElement("figcaption");im.src=d.img;im.alt="Devotion photo from "+d.name;c.textContent=d.name+" · "+new Date(d.t).toLocaleString("en",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});f.append(im,c);if(d.uid===me){const x=document.createElement("button");x.type="button";x.textContent="Delete";let sure=false;x.onclick=()=>{if(!sure){sure=true;x.textContent="Tap again to delete";return}if(col)col.doc(d.id).delete().catch(()=>say("Couldn’t delete. Try again."));else{demo=demo.filter(y=>y!==d);draw(demo)}};c.append(x)}feed.append(f)})}
+function shrink(file){return new Promise((ok,no)=>{const r=new FileReader();r.onerror=no;r.onload=()=>{const im=new Image();im.onerror=no;im.onload=()=>{const k=Math.min(1,1000/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);ok(c.toDataURL("image/jpeg",.7))};im.src=r.result};r.readAsDataURL(file)})}
+$("pfile").onchange=async e=>{const file=e.target.files[0];e.target.value="";if(!file)return;say("Uploading…");try{const img=await shrink(file);if(img.length>900000)return say("That photo is too large. Try another.");const d={uid:me,name:S.name||"Me",t:Date.now(),img};if(col)await col.doc(me+"_"+d.t).set(d);else{demo.unshift(d);draw(demo)}say("Photo added.")}catch(err){say("Couldn’t upload. Check your connection and the database rules.")}};
+(async()=>{try{const db=window.claude&&await claude.use("db"),u=db&&await claude.use("user");if(!u)return;me=await u.id();col=db.collection("photos");col.orderBy("t","desc").limit(20).onSnapshot(q=>draw(q.docs.map(x=>Object.assign({id:x.id},x.data()))),()=>say("Couldn’t load photos. Update the database rules."))}catch(e){say("Photos aren’t available right now.")}})()})();
 </script>
 <script>
 let pd=null;
-function duo(){const el=$("both");if(!el)return;el.textContent="";const t=document.createElement("table");t.style.cssText="width:100%;border-collapse:collapse;background:var(--card);border-radius:1.5rem;text-align:center";const cell=(r,x,tag)=>{const c=document.createElement(tag||"td");c.append(x);c.style.cssText="padding:.6rem .2rem;border-bottom:1px solid var(--line);white-space:nowrap";r.append(c);return c};const head=t.insertRow();["Date","Me",pd&&pd.name||"Partner"].forEach(x=>cell(head,x,"th"));for(let n=0;n<7;n++){const d=new Date(now);d.setDate(d.getDate()-n);const k=key(d),r=t.insertRow();cell(r,d.toLocaleDateString("en",{month:"short",day:"numeric"}));const a=cell(r,"");H.forEach((h,i)=>a.append(dot(i,(S.days[k]||[]).includes(h))));const b=cell(r,"");H.forEach((h,i)=>{if(pd&&pd.days){b.append(dot(i,(pd.days[k]||[]).includes(h)));return}const m=(S.partner||{})[k]||[],on=m.includes(h),x=document.createElement("button");x.type="button";x.style.cssText="background:none;border:0;box-shadow:none;padding:.15rem 0";x.setAttribute("aria-pressed",on);x.setAttribute("aria-label","Partner, "+E[h]+", "+k);x.append(dot(i,on));x.onclick=()=>{S.partner=S.partner||{};S.partner[k]=on?m.filter(y=>y!==h):[...m,h];save();duo()};b.append(x)})}el.append(t);const p=document.createElement("p");p.textContent=H.map((h,i)=>["Pink","Blue","Yellow","Green"][i]+": "+E[h]).join(" · ")+(pd&&pd.days?". Your partner’s circles update from their app.":". Your partner isn’t sharing yet, so tap their circles to mark them yourself.");el.append(p)}
+function duo(){const el=$("both");if(!el)return;el.textContent="";const t=document.createElement("table");t.style.cssText="width:100%;border-collapse:collapse;background:var(--card);border-radius:1.5rem;text-align:center";const cell=(r,x,tag)=>{const c=document.createElement(tag||"td");c.append(x);c.style.cssText="padding:.6rem .2rem;border-bottom:1px solid var(--line);white-space:nowrap";r.append(c);return c};const head=t.insertRow();["Date","Me",pd&&pd.name||"Partner"].forEach(x=>cell(head,x,"th"));for(let n=0;n<7;n++){const d=new Date(now);d.setDate(d.getDate()-n);const k=key(d),r=t.insertRow();cell(r,d.toLocaleDateString("en",{month:"short",day:"numeric"}));const a=cell(r,"");H.forEach((h,i)=>a.append(dot(i,(S.days[k]||[]).includes(h))));const b=cell(r,"");H.forEach((h,i)=>{if(pd&&pd.days){b.append(dot(i,(pd.days[k]||[]).includes(h)));return}const m=(S.partner||{})[k]||[],on=m.includes(h),x=document.createElement("button");x.type="button";x.style.cssText="background:none;border:0;box-shadow:none;padding:.15rem 0";x.setAttribute("aria-pressed",on);x.setAttribute("aria-label","Partner, "+E[h]+", "+k);x.append(dot(i,on));x.onclick=()=>{S.partner=S.partner||{};S.partner[k]=on?m.filter(y=>y!==h):[...m,h];save();duo()};b.append(x)})
+const pj=pd&&(pd.journal?pd.journal[k]:pd.date===k?{v:pd.verse,m:pd.main}:null);
+[["Me",(S.refs||{})[k],(S.mains||{})[k]],[pd&&pd.name||"Partner",pj&&pj.v,pj&&pj.m]].forEach(([who,v,m])=>{if(!v&&!m)return;const c=cell(t.insertRow(),who+": "+[v,m].filter(Boolean).join(" — "));c.colSpan=3;c.style.whiteSpace="normal";c.style.textAlign="left";c.style.padding=".4rem .8rem";c.style.overflowWrap="anywhere"})}el.append(t);const p=document.createElement("p");H.forEach((h,i)=>{const w=document.createElement("span");w.style.cssText="display:inline-flex;align-items:center;white-space:nowrap;margin-right:.9rem";w.append(dot(i,true),E[h]);p.append(w)});if(!(pd&&pd.days))p.append(document.createElement("br"),"Your partner isn’t sharing yet, so tap their circles to mark them yourself.");el.append(p)}
 const oldShow=show,oldWeek=week;
 show=(docs,me)=>{oldShow(docs,me);const o=docs.find(x=>x.id!==me);pd=o?o.data():null;duo()};
 week=()=>{oldWeek();duo()};
+const oldHist=hist;hist=()=>{oldHist();duo()};
+const bar=document.createElement("div");bar.id="ci";bar.innerHTML='<div class="who"><div><img alt="My profile picture"><p><span></span><b></b></p></div><button type="button" id="mid" title="Check in" aria-label="Check in"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 6v13M8.500 10h7M3 12h2M19 12h2M5 5l1.500 1.500M19 5l-1.500 1.500M5 19l1.500-1.500M19 19l-1.500-1.500M12 1.500v2"/></svg></button><div><p><span></span><b></b></p><img alt="Partner profile picture"></div></div><button type="button"></button>';
+$("tabs").nextElementSibling.prepend(bar);const inBtn=bar.querySelector("button:not(#mid)"),[myN,theirN]=bar.querySelectorAll("span"),[myT,theirT]=bar.querySelectorAll("b");
+const noPic="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" fill="#d8cfe8"/><circle cx="12" cy="9.5" r="4" fill="#6b5b8c"/><path d="M4 24c0-11 16-11 16 0z" fill="#6b5b8c"/></svg>');
+const av=document.createElement("div");av.id="av";av.innerHTML='<img id="avprev" alt="My profile picture"><label class="h" for="avfile">Choose profile picture</label><input type="file" id="avfile" accept="image/*" hidden><p id="avmsg" role="status">Your partner can see this picture.</p>';$("shbox").before(av);
+$("avfile").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const fail=()=>$("avmsg").textContent="Couldn’t read that picture. Try another.",r=new FileReader();r.onerror=fail;r.onload=()=>{const im=new Image();im.onerror=fail;im.onload=()=>{const m=Math.min(im.width,im.height),c=document.createElement("canvas");c.width=c.height=200;c.getContext("2d").drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,200,200);S.avatar=c.toDataURL("image/jpeg",.8);save();ci();$("avmsg").textContent="Profile picture updated."};im.src=r.result};r.readAsDataURL(f)};
+const clockAt=t=>new Date(t).toLocaleTimeString("en",{hour:"numeric",minute:"2-digit"});
+function ci(){const [a1,a2]=bar.querySelectorAll("img");a1.src=S.avatar||noPic;a2.src=(pd&&pd.pic)||noPic;$("avprev").src=a1.src;const k=key(new Date()),m=(S.checks||{})[k],p=pd&&pd.check&&pd.check.k===k?pd.check.t:null;myN.textContent="Me";theirN.textContent=(pd&&pd.name)||"Partner";[[myT,m],[theirT,p]].forEach(([el,t])=>{el.textContent=t?clockAt(t):"—";el.className=t?"in":""});inBtn.textContent=m?"✓ Checked in":"Check in";inBtn.disabled=!!m;const mid=bar.querySelector("#mid"),two=!!(m&&p);mid.classList.toggle("glow",two);mid.title=two?"You both checked in":m?"Waiting for your partner":"Check in";mid.setAttribute("aria-label",mid.title);$("cross").classList.toggle("done",!!m)}
+bar.querySelector("#mid").onclick=()=>inBtn.click();
+inBtn.onclick=()=>{S.checks=S.checks||{};S.checks[key(new Date())]=Date.now();save();ci()};
+const streak=document.createElement("p");streak.id="streak";streak.hidden=true;bar.append(streak);
+function count(){const theirs=new Set([...((pd&&pd.ci)||[]),...(pd&&pd.check?[pd.check.k]:[])]),mine=S.checks||{},d=new Date(),both=()=>mine[key(d)]&&theirs.has(key(d));if(!both())d.setDate(d.getDate()-1);let n=0;while(both()){n++;d.setDate(d.getDate()-1)}streak.textContent="🔥 "+n+"-day streak together"}
+const oldCi=ci;ci=()=>{oldCi();count()};
+const pt=a=>(28+26*Math.sin(a*Math.PI/180)).toFixed(2)+" "+(28-26*Math.cos(a*Math.PI/180)).toFixed(2);
+const rings=[...bar.querySelectorAll("img")].map(img=>{const f=document.createElement("figure");f.className="ring";img.before(f);f.append(img);f.insertAdjacentHTML("beforeend",'<svg viewBox="0 0 56 56" role="img">'+[0,1,2,3,4,5,6].map(i=>'<path d="M'+pt(i*360/7+7)+"A26 26 0 0 1 "+pt((i+1)*360/7-7)+'"/>').join("")+"</svg>");return f.querySelector("svg")});
+function week7(){const theirs=new Set([...((pd&&pd.ci)||[]),...(pd&&pd.check?[pd.check.k]:[])]);[k=>!!(S.checks||{})[k],k=>theirs.has(k)].forEach((has,j)=>{let n=0;const t=new Date();rings[j].querySelectorAll("path").forEach((l,i)=>{const d=new Date();d.setDate(d.getDate()-t.getDay()+i);const on=has(key(d));if(on)n++;l.setAttribute("class",on?"on":i<t.getDay()?"miss":"")});rings[j].setAttribute("aria-label",n+" of 7 days checked in this week")})}
+const ringCi=ci;ci=()=>{ringCi();week7()};
+const rem=document.createElement("div");rem.id="rem";rem.innerHTML='<h2>Daily reminder</h2><input type="time" id="rtime" value="06:00" aria-label="Reminder time"><a id="rgoogle" target="_blank" rel="noopener">Add to Google Calendar</a><a id="rics" download="withim-reminder.ics">Add to iPhone Calendar</a><p>Save the event, and keep calendar notifications on.</p>';$("shbox").before(rem);
+function remind(){const [h,m]=($("rtime").value||"06:00").split(":").map(Number),two=x=>String(x).padStart(2,"0"),d=new Date();d.setHours(h,m,0,0);if(d<new Date())d.setDate(d.getDate()+1);const f=x=>x.getFullYear()+two(x.getMonth()+1)+two(x.getDate())+"T"+two(x.getHours())+two(x.getMinutes())+"00",start=f(d),end=f(new Date(d.getTime()+9e5)),url=location.href.split("#")[0];
+$("rgoogle").href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("Check in sa WitHIM")+"&details="+encodeURIComponent(url)+"&dates="+start+"/"+end+"&recur="+encodeURIComponent("RRULE:FREQ=DAILY");
+$("rics").href="data:text/calendar;charset=utf-8,"+encodeURIComponent(["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//WitHIM//EN","BEGIN:VEVENT","UID:withim-daily@withim","DTSTAMP:"+f(new Date()),"DTSTART:"+start,"DTEND:"+end,"RRULE:FREQ=DAILY","SUMMARY:Check in sa WitHIM","DESCRIPTION:"+url,"BEGIN:VALARM","TRIGGER:PT0M","ACTION:DISPLAY","DESCRIPTION:Check in sa WitHIM","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n"))}
+$("rtime").oninput=remind;remind();
+const oldDuo=duo;duo=()=>{oldDuo();ci()};setInterval(ci,30000);
 duo();
 </script>
 </body>
