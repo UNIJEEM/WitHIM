@@ -594,6 +594,14 @@ html:root:root:root:root #clockbtn{display:grid;place-items:center;width:2.7rem;
 #clockbtn svg,#rtog svg{width:1.35rem;height:1.35rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 html:root:root:root:root #opts #rtog{display:grid;place-items:center;margin:0;padding:0;width:2.5rem;height:2.5rem;border-radius:50%}
 #legend.shut{display:none}
+h2.hasq #askc,h2.hasq #cant,h2.hasq #clockbtn{position:absolute;top:50%;transform:translateY(-50%)}
+html:root:root:root:root h2.hasq #askc,html:root:root:root:root h2.hasq #cant,html:root:root:root:root h2.hasq #clockbtn{width:2.1rem;height:2.1rem;min-height:0;margin:0;padding:0}
+h2.hasq #askc{right:0}h2.hasq #cant{right:2.4rem}h2.hasq #clockbtn{right:4.8rem}
+html:root #why button{margin:.2rem}
+#vrow{display:flex;gap:.5rem;align-items:center}
+html:root:root #vrow input{flex:1;min-width:0}
+#vgo{flex:none;display:grid;place-items:center;width:2.8rem;height:2.8rem;border-radius:50%;color:var(--ink);cursor:pointer;border:1.5px solid var(--line);background:rgba(255,255,255,.18);box-shadow:inset 0 2px 4px #ffffff66,0 4px 8px #0002}
+#vgo svg{width:1.4rem;height:1.4rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body>
@@ -933,9 +941,9 @@ $("tabs").addEventListener("click",()=>{editing=false;setTimeout(show,60)});addE
 const done=k=>!!(S.notes[k]||(S.refs||{})[k]||(S.mains||{})[k]||(S.titles||{})[k]||(S.days[k]||[]).includes("Nagbasa ng Bible")),why=k=>(S.why||{})[k];
 const mk=(tag,text)=>{const e=document.createElement(tag);if(text)e.textContent=text;return e};
 // reason for a missed journal
-const card=mk("div");card.id="why";$("note").parentElement.append(card);let asking="",shownFor="";
-const cant=mk("button");cant.type="button";cant.id="cant";cant.hidden=true;cant.title="Can’t journal today?";cant.setAttribute("aria-label",cant.title);cant.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';cant.onclick=()=>{asking=key(new Date());draw(true);card.scrollIntoView({block:"center"});const a=card.querySelector("textarea");if(a)a.focus({preventScroll:true})};
-function draw(force){const t=new Date(),y=new Date(t);y.setDate(t.getDate()-1);const tk=key(t),yk=key(y);let k="";if(asking)k=asking;else if(y>=START&&!done(yk)&&!why(yk))k=yk;else if(t>=START&&t.getHours()>=18&&!done(tk)&&!why(tk))k=tk;const offer=!k&&t>=START&&!done(tk)&&!why(tk),sig=k+"|"+offer;if(!force&&sig===shownFor)return;shownFor=sig;card.textContent="";if(!cant.isConnected&&$("askc"))$("askc").before(cant);cant.hidden=!offer;if(!k)return;const h=mk("b",(k===tk?"No journal yet today.":"No journal yesterday.")+" What happened?"),a=mk("textarea"),ok=mk("button","Save reason");a.rows=3;a.maxLength=300;a.autocapitalize="sentences";a.setAttribute("aria-label",h.textContent);ok.type="button";ok.onclick=()=>{const v=a.value.trim();if(!v)return a.focus();S.why=S.why||{};S.why[k]=v;asking="";save();hist();draw(true);sync()};card.append(h,a,ok)}
+const card=mk("div");card.id="why";$("note").parentElement.append(card);let asking="",shownFor="",skip="";try{skip=localStorage.getItem("withim-skipwhy")||""}catch(e){}
+const cant=mk("button");cant.type="button";cant.id="cant";cant.hidden=true;cant.title="Can’t journal today?";cant.setAttribute("aria-label",cant.title);cant.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';cant.onclick=()=>{skip="";asking=key(new Date());draw(true);card.scrollIntoView({block:"center"});const a=card.querySelector("textarea");if(a)a.focus({preventScroll:true})};
+function draw(force){const t=new Date(),y=new Date(t);y.setDate(t.getDate()-1);const tk=key(t),yk=key(y);let k="";if(asking)k=asking;else if(y>=START&&!done(yk)&&!why(yk))k=yk;else if(t>=START&&t.getHours()>=18&&!done(tk)&&!why(tk))k=tk;if(!asking&&k===skip)k="";const offer=!k&&t>=START&&!done(tk)&&!why(tk),sig=k+"|"+offer;if(!force&&sig===shownFor)return;shownFor=sig;card.textContent="";if(!cant.isConnected&&$("askc"))$("askc").before(cant);cant.hidden=!offer;if(!k)return;const h=mk("b",(k===tk?"No journal yet today.":"No journal yesterday.")+" What happened?"),a=mk("textarea"),ok=mk("button","Save reason");a.rows=3;a.maxLength=300;a.autocapitalize="sentences";a.setAttribute("aria-label",h.textContent);ok.type="button";ok.onclick=()=>{const v=a.value.trim();if(!v)return a.focus();S.why=S.why||{};S.why[k]=v;asking="";save();hist();draw(true);sync()};const no=mk("button","Cancel");no.type="button";no.onclick=()=>{asking="";skip=k;try{localStorage.setItem("withim-skipwhy",k)}catch(e){}draw(true)};card.append(h,a,ok,no)}
 // pray first
 function pray(){if($("prayfirst"))return;const g=$("gate");if(g&&getComputedStyle(g).display!=="none")return setTimeout(pray,1000);const o=mk("div"),box=mk("div"),ok=mk("button","Amen");o.id="prayfirst";o.setAttribute("role","dialog");ok.type="button";ok.onclick=()=>o.remove();box.append(mk("p",BREAD),ok);o.append(box);document.body.append(o);ok.focus()}
 $("tabs").addEventListener("click",()=>setTimeout(()=>{const t=document.querySelector("#tabs button[aria-pressed=true]");if(t&&t.title==="Journal"){draw()}},60));
@@ -976,7 +984,19 @@ const ask=mk("a","Ask Claude");ask.id="askc";ask.href="https://claude.ai/new";as
 <script>
 (()=>{const t=$("timer"),b=document.createElement("button");b.type="button";b.id="clockbtn";b.title="Timer";b.setAttribute("aria-label","Timer");b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>';t.before(b);
 let open=false;try{const v=JSON.parse(localStorage.getItem("withim-timer"));open=!!(v&&v.day===today&&v.start)}catch(e){}
-const paint=()=>{t.classList.toggle("shut",!open);b.setAttribute("aria-expanded",open)};b.onclick=()=>{open=!open;paint()};paint()})();
+const place=()=>{const a=$("askc");if(a){const r=$("cant")||a;if(b.nextElementSibling!==r)r.before(b)}};addEventListener("load",place);setTimeout(place,0);$("tabs").addEventListener("click",()=>setTimeout(place,100));setInterval(place,2000);const paint=()=>{t.classList.toggle("shut",!open);b.setAttribute("aria-expanded",open)};b.onclick=()=>{open=!open;paint()};paint()})();
+</script>
+<script>
+(()=>{const R="Psalm 23:1;Jeremiah 29:11;Philippians 4:6-7;Isaiah 41:10;Romans 8:28;Joshua 1:9;Matthew 6:33;Psalm 46:1;Proverbs 3:5-6;John 3:16;Isaiah 40:31;Romans 12:2;Psalm 37:4;Matthew 11:28;2 Timothy 1:7;Psalm 119:105;Galatians 5:22-23;Hebrews 11:1;James 1:5;1 Peter 5:7;Lamentations 3:22-23;Psalm 91:1;John 14:27;Ephesians 2:8-9;Colossians 3:23;1 Corinthians 13:4-5;Micah 6:8;Psalm 27:1;Romans 15:13;Matthew 5:16;Deuteronomy 31:8;Psalm 34:8;John 15:5;Hebrews 13:5;1 John 4:19;Proverbs 16:3;Isaiah 26:3;Psalm 121:1-2;2 Corinthians 5:17;Galatians 6:9;Nahum 1:7;Zephaniah 3:17;Psalm 51:10;John 8:12;Romans 5:8;Ephesians 4:32;Psalm 55:22;Matthew 7:7;Philippians 4:13;1 Thessalonians 5:16-18;Psalm 139:14;John 16:33;2 Corinthians 12:9;Proverbs 18:10;Psalm 103:2;Hebrews 4:16;James 4:8;Psalm 118:24;Isaiah 43:2;Colossians 3:15".split(";");
+const now=new Date(),ref=R[Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/864e5)%R.length];
+const put=t=>{$("verse").textContent="“"+t+"”";$("ref").textContent="";const a=document.createElement("a");a.href="https://www.biblegateway.com/passage/?version=KJV&search="+encodeURIComponent(ref);a.target="_blank";a.rel="noopener";a.textContent=ref+" (KJV)";a.style.cssText="color:inherit";$("ref").append(a)};
+try{const c=JSON.parse(localStorage.getItem("withim-daily"));if(c&&c.ref===ref)return put(c.text)}catch(e){}
+const get=()=>fetch("https://bible-api.com/"+encodeURIComponent(ref)+"?translation=kjv").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{const text=d.text.replace(/\s+/g," ").trim();put(text);try{localStorage.setItem("withim-daily",JSON.stringify({ref,text}))}catch(e){}}).catch(()=>addEventListener("online",get,{once:true}));get()})();
+</script>
+<script>
+(()=>{const i=$("vref"),row=document.createElement("div"),a=document.createElement("a");row.id="vrow";a.id="vgo";a.target="_blank";a.rel="noopener";a.title="Open this verse";a.setAttribute("aria-label",a.title);a.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-2-5-2-9-1v13c4-1 7-1 9 1 2-2 5-2 9-1V5c-4-1-7-1-9 1zM12 6v13"/></svg>';i.before(row);row.append(i,a);
+const set=()=>{const v=i.value.trim();if(v)a.href="https://www.biblegateway.com/passage/?version=MBBTAG&search="+encodeURIComponent(v);else a.removeAttribute("href");return v};
+i.addEventListener("input",set);["pointerdown","focus"].forEach(n=>a.addEventListener(n,set));a.addEventListener("click",e=>{if(!set()){e.preventDefault();i.focus()}});a.tabIndex=0;set()})();
 </script>
 </body>
 </html>
